@@ -17,6 +17,7 @@ import {
   subscribeAuth,
   testFirestoreConnection,
 } from './firebase';
+import { useAutoFullscreen } from './hooks/usePWAInstall';
 import type { MenuData } from './types/menu';
 import {
   buildWhatsAppPurchaseUrl,
@@ -39,6 +40,8 @@ function MenuWorkspace() {
   const [user, setUser] = useState<User | null>(null);
   const [toastMsg, setToastMsg] = useState<string>('');
   const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
+
+  useAutoFullscreen(!adminOpen);
 
   const isAdminUser = isVerifiedAdminUser(user);
   const activeData = adminOpen ? draft : menuData;

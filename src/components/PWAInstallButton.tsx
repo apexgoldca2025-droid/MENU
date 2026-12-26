@@ -67,6 +67,7 @@ export function PWAInstallButton({ config }: PWAInstallButtonProps) {
           <button
             type="button"
             onClick={toggleFullscreen}
+            data-exit-fullscreen={isFullscreen ? 'true' : undefined}
             aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Ver en pantalla completa'}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-medium transition-colors hover:bg-white/10"
             style={{
