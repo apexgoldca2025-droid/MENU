@@ -3,6 +3,15 @@ import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-registerSW({immediate: true});
+try {
+  registerSW({
+    immediate: true,
+    onRegisterError() {
+      // Ignore SW registration failures on restricted hosts or subpaths
+    },
+  });
+} catch {
+  // Never block initial app render if service worker API is unavailable
+}
 
 createRoot(document.getElementById('root')!).render(<App />);
