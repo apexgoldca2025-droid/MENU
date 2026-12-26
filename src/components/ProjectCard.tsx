@@ -27,7 +27,7 @@ export function ProjectCard({ project, config, isFocused = false }: ProjectCardP
       style={
         isFocused
           ? {
-              boxShadow: `0 22px 46px -14px rgba(0, 4, 16, 0.88), 0 0 32px -6px ${config.accentColor}88, 0 0 18px -6px rgba(56, 189, 248, 0.48)`,
+              boxShadow: `0 24px 48px -12px rgba(0, 4, 16, 0.9), 0 0 38px -4px ${config.accentColor}a8, 0 0 22px -4px rgba(56, 189, 248, 0.62)`,
             }
           : undefined
       }
@@ -36,15 +36,16 @@ export function ProjectCard({ project, config, isFocused = false }: ProjectCardP
         {/* Left: Refined squircle preview image or metallic-bezel icon */}
         <div className="flex items-start sm:items-center gap-4 sm:gap-5 flex-1 min-w-0">
           <div
-            className="relative shrink-0 w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-[14px] overflow-hidden flex items-center justify-center border transition-colors duration-300"
+            className="relative shrink-0 w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-[14px] overflow-hidden flex items-center justify-center border transition-all duration-150"
             style={{
               backgroundColor: isFocused
-                ? `${config.accentColor}2e`
+                ? `${config.accentColor}38`
                 : `${config.accentColor}12`,
               borderColor: isFocused
-                ? `${config.accentColor}aa`
+                ? `${config.accentColor}cc`
                 : `${config.accentColor}30`,
-              boxShadow: isFocused ? `0 0 18px -4px ${config.accentColor}66` : undefined,
+              boxShadow: isFocused ? `0 0 22px -3px ${config.accentColor}88` : undefined,
+              transform: isFocused ? 'scale(1.06)' : 'scale(1)',
             }}
           >
             {showPreview ? (

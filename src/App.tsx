@@ -5,7 +5,6 @@ import { AdminPanel } from './components/AdminPanel';
 import { CyberBackdrop } from './components/CyberBackdrop';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { DynamicIcon } from './components/IconLibrary';
-import { PWAInstallButton } from './components/PWAInstallButton';
 import { ProjectCard } from './components/ProjectCard';
 import { DEFAULT_MENU_DATA, LOCAL_STORAGE_KEY } from './data/defaults';
 import {
@@ -17,7 +16,6 @@ import {
   subscribeAuth,
   testFirestoreConnection,
 } from './firebase';
-import { useAutoFullscreen } from './hooks/usePWAInstall';
 import type { MenuData } from './types/menu';
 import {
   buildWhatsAppPurchaseUrl,
@@ -40,8 +38,6 @@ function MenuWorkspace() {
   const [user, setUser] = useState<User | null>(null);
   const [toastMsg, setToastMsg] = useState<string>('');
   const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
-
-  useAutoFullscreen(!adminOpen);
 
   const isAdminUser = isVerifiedAdminUser(user);
   const activeData = adminOpen ? draft : menuData;
@@ -436,8 +432,7 @@ function MenuWorkspace() {
         </main>
 
         {/* Tiny green footer anchored at the very bottom edge */}
-        <footer className="mt-auto pt-8 pb-1 flex flex-col items-center justify-center gap-2.5 text-center">
-          <PWAInstallButton config={config} />
+        <footer className="mt-auto pt-8 pb-1 flex flex-col items-center justify-center text-center">
           <a
             href={footerWhatsAppHref}
             target="_blank"
