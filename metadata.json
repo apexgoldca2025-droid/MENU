@@ -1,0 +1,6 @@
+{
+  "name": "APEXGOLD — Menú de Proyectos",
+  "description": "Catálogo interactivo de páginas web y sistemas digitales con panel administrador, banner móvil editable, precios configurables y enlaces directos a WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

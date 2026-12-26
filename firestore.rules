@@ -1,0 +1,173 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == 'belandrialfredo@gmail.com' ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isHexColor(val) {
+      return val is string && val.size() == 7 && val.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function isSafeUrlOrEmpty(val, maxLen) {
+      return val is string && val.size() <= maxLen &&
+        (
+          val.size() == 0 ||
+          val.matches('^https?://.*') ||
+          val.matches('^/.*') ||
+          val.matches('^#.*')
+        );
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'brandTitle', 'brandSubtitle', 'whatsappNumber', 'whatsappCountryCode',
+          'whatsappGreeting', 'bannerEnabled', 'bannerText', 'bannerLink',
+          'bannerSpeed', 'featureMarker', 'themeId',
+          'bgColor', 'surfaceColor', 'surfaceHoverColor', 'borderColor',
+          'accentColor', 'accentTextColor', 'textPrimaryColor', 'textSecondaryColor',
+          'whatsappColor', 'whatsappTextColor', 'bannerBgColor', 'bannerTextColor',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'brandTitle', 'brandSubtitle', 'whatsappNumber', 'whatsappCountryCode',
+          'whatsappGreeting', 'bannerEnabled', 'bannerText', 'bannerLink',
+          'bannerSpeed', 'featureMarker', 'themeId',
+          'bgColor', 'surfaceColor', 'surfaceHoverColor', 'borderColor',
+          'accentColor', 'accentTextColor', 'textPrimaryColor', 'textSecondaryColor',
+          'whatsappColor', 'whatsappTextColor', 'bannerBgColor', 'bannerTextColor',
+          'updatedAt'
+        ]) &&
+        data.brandTitle is string && data.brandTitle.size() >= 1 && data.brandTitle.size() <= 60 &&
+        data.brandSubtitle is string && data.brandSubtitle.size() <= 120 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 7 && data.whatsappNumber.size() <= 20 &&
+        data.whatsappNumber.matches('^[0-9+\\s\\-()]+$') &&
+        data.whatsappCountryCode is string && data.whatsappCountryCode.size() >= 1 && data.whatsappCountryCode.size() <= 5 &&
+        data.whatsappCountryCode.matches('^[0-9]+$') &&
+        data.whatsappGreeting is string && data.whatsappGreeting.size() >= 1 && data.whatsappGreeting.size() <= 220 &&
+        data.bannerEnabled is bool &&
+        data.bannerText is string && data.bannerText.size() <= 260 &&
+        isSafeUrlOrEmpty(data.bannerLink, 300) &&
+        data.bannerSpeed in ['slow', 'normal', 'fast'] &&
+        data.featureMarker in ['check', 'dot'] &&
+        data.themeId is string && data.themeId.size() >= 1 && data.themeId.size() <= 50 &&
+        isHexColor(data.bgColor) &&
+        isHexColor(data.surfaceColor) &&
+        isHexColor(data.surfaceHoverColor) &&
+        isHexColor(data.borderColor) &&
+        isHexColor(data.accentColor) &&
+        isHexColor(data.accentTextColor) &&
+        isHexColor(data.textPrimaryColor) &&
+        isHexColor(data.textSecondaryColor) &&
+        isHexColor(data.whatsappColor) &&
+        isHexColor(data.whatsappTextColor) &&
+        isHexColor(data.bannerBgColor) &&
+        isHexColor(data.bannerTextColor) &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['name', 'sectionTitle', 'icon', 'order', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'sectionTitle', 'icon', 'order', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 40 &&
+        data.sectionTitle is string && data.sectionTitle.size() >= 1 && data.sectionTitle.size() <= 64 &&
+        data.icon is string && data.icon.size() >= 1 && data.icon.size() <= 40 &&
+        data.order is number && data.order >= 0 && data.order <= 9999 &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'categoryId', 'title', 'description', 'features',
+          'price', 'demoUrl', 'icon', 'previewImageUrl', 'order', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'categoryId', 'title', 'description', 'features',
+          'price', 'demoUrl', 'icon', 'previewImageUrl', 'order', 'updatedAt'
+        ]) &&
+        isValidId(data.categoryId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.description is string && data.description.size() <= 240 &&
+        data.features is list && data.features.size() <= 10 &&
+        (data.features.size() == 0 || (data.features[0] is string && data.features[0].size() <= 100)) &&
+        data.price is number && data.price >= 0 && data.price <= 999999 &&
+        isSafeUrlOrEmpty(data.demoUrl, 400) &&
+        data.icon is string && data.icon.size() >= 1 && data.icon.size() <= 40 &&
+        isSafeUrlOrEmpty(data.previewImageUrl, 500) &&
+        data.order is number && data.order >= 0 && data.order <= 9999 &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // Public menu configuration (singleton document at /siteConfig/main)
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow create: if isVerifiedAdmin() && configId == 'main' && isValidSiteConfig(incoming());
+      allow update: if isVerifiedAdmin() && configId == 'main' && isValidSiteConfig(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandTitle', 'brandSubtitle', 'whatsappNumber', 'whatsappCountryCode',
+          'whatsappGreeting', 'bannerEnabled', 'bannerText', 'bannerLink',
+          'bannerSpeed', 'featureMarker', 'themeId',
+          'bgColor', 'surfaceColor', 'surfaceHoverColor', 'borderColor',
+          'accentColor', 'accentTextColor', 'textPrimaryColor', 'textSecondaryColor',
+          'whatsappColor', 'whatsappTextColor', 'bannerBgColor', 'bannerTextColor',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Public menu categories / tabs
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin() && isValidId(categoryId) && isValidCategory(incoming());
+      allow update: if isVerifiedAdmin() && isValidId(categoryId) && isValidCategory(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'sectionTitle', 'icon', 'order', 'updatedAt']);
+      allow delete: if isVerifiedAdmin() && isValidId(categoryId);
+    }
+
+    // Public menu projects / links
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create: if isVerifiedAdmin() && isValidId(projectId) && isValidProject(incoming());
+      allow update: if isVerifiedAdmin() && isValidId(projectId) && isValidProject(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'categoryId', 'title', 'description', 'features',
+          'price', 'demoUrl', 'icon', 'previewImageUrl', 'order', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(projectId);
+    }
+
+    // Admin registry (read only for own UID)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId && isValidId(adminId);
+      allow write: if false;
+    }
+  }
+}

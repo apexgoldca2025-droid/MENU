@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public branding, scrolling top banner, WhatsApp contact, and theme palette configuration for the APEXGOLD menu.",
+      "type": "object",
+      "properties": {
+        "brandTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "brandSubtitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\s\\-()]+$"
+        },
+        "whatsappCountryCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5,
+          "pattern": "^[0-9]+$"
+        },
+        "whatsappGreeting": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "bannerEnabled": {
+          "type": "boolean"
+        },
+        "bannerText": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 260
+        },
+        "bannerLink": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "bannerSpeed": {
+          "type": "string",
+          "enum": ["slow", "normal", "fast"]
+        },
+        "featureMarker": {
+          "type": "string",
+          "enum": ["check", "dot"]
+        },
+        "themeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "bgColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "surfaceColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "surfaceHoverColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "borderColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accentTextColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "textPrimaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "textSecondaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "whatsappColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "whatsappTextColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "bannerBgColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "bannerTextColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandTitle",
+        "brandSubtitle",
+        "whatsappNumber",
+        "whatsappCountryCode",
+        "whatsappGreeting",
+        "bannerEnabled",
+        "bannerText",
+        "bannerLink",
+        "bannerSpeed",
+        "featureMarker",
+        "themeId",
+        "bgColor",
+        "surfaceColor",
+        "surfaceHoverColor",
+        "borderColor",
+        "accentColor",
+        "accentTextColor",
+        "textPrimaryColor",
+        "textSecondaryColor",
+        "whatsappColor",
+        "whatsappTextColor",
+        "bannerBgColor",
+        "bannerTextColor",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Navigation tab and section header grouping website links.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "sectionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "sectionTitle", "icon", "order", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Published website template or digital service item in the menu.",
+      "type": "object",
+      "properties": {
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "features": {
+          "type": "array",
+          "description": "Up to 10 checklist items rendered with green checkmarks or dots."
+        },
+        "price": {
+          "type": "number"
+        },
+        "demoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "previewImageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "categoryId",
+        "title",
+        "description",
+        "features",
+        "price",
+        "demoUrl",
+        "icon",
+        "previewImageUrl",
+        "order",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted administrator UID document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Singleton site settings document stored at /siteConfig/main."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Ordered menu category tabs and section headings."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Published web projects, demos, prices, icons/previews, and green feature checklists."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Read-restricted admin authorization registry."
+    }
+  }
+}
